@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#100723">
+  <meta name="description" content="Race through Neon City, jump from boost ramps and chase the daily top ten. Watch real gameplay from Neon Race 2 by ZZ GameZ.">
+  <title>Neon Race 2 | ZZ GameZ</title>
+  <link rel="canonical" href="https://sworquest.github.io/neonrace2/">
+  <link rel="icon" href="assets/favicon.png">
+  <meta property="og:title" content="Neon Race 2">
+  <meta property="og:description" content="Swipe through neon traffic and chase the next skyline. A mobile arcade racer by ZZ GameZ.">
+  <meta property="og:image" content="https://sworquest.github.io/neonrace2/assets/neon-race-2.webp">
+  <meta property="og:url" content="https://sworquest.github.io/neonrace2/">
+  <meta property="og:type" content="website">
+  <link rel="preload" as="font" type="font/ttf" href="assets/BarlowCondensed-ExtraBoldItalic.ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar wrap">
+    <a class="brand" href="../" aria-label="ZZ GameZ publisher website"><i aria-hidden="true"></i>ZZ GameZ</a>
+    <nav aria-label="Main navigation"><a href="#districts">Districts</a><a href="#support">Support</a></nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-inner wrap">
+        <div class="hero-art"><img src="assets/neon-race-2.webp" alt="A turquoise sports car heading toward a striped sunset" width="1024" height="1024" fetchpriority="high"></div>
+        <div class="hero-copy">
+          <p class="genre">Mobile arcade racing</p>
+          <h1 id="title">Neon<br><span>Race <em>2</em></span></h1>
+          <p class="intro">Swipe past roadblocks, hit the boost strips and change lanes in midair. See how far you can drive before the city gives way to crystal caverns.</p>
+          <a class="watch" id="watch" href="assets/gameplay.mp4"><i aria-hidden="true"></i>Watch gameplay <small>0:24</small></a>
+        </div>
+      </div>
+    </section>
+    <section class="districts wrap" id="districts" aria-labelledby="district-title">
+      <h2 id="district-title">Beyond Neon City</h2>
+      <p>Each run starts in the city. Follow the route ahead to a new district as the speed climbs.</p>
+      <div class="scenes">
+        <figure><img src="assets/neon-city.webp" alt="A turquoise car approaches ramps and a boost strip on the neon highway" width="640" height="854" loading="lazy"><figcaption>Neon City</figcaption></figure>
+        <figure><img src="assets/solar-farm.webp" alt="Solar panels and towers line the highway at sunset" width="640" height="854" loading="lazy"><figcaption>Solar Farm</figcaption></figure>
+        <figure><img src="assets/crystal-caverns.webp" alt="Purple crystals surround a road lined with warning signs and gems" width="640" height="854" loading="lazy"><figcaption>Crystal Caverns</figcaption></figure>
+      </div>
+      <p class="afterword">Collect gems to unlock cars, paint and trails. Chase the daily and weekly top ten in Record mode, or take a quieter run in Relaxed Drive.</p>
+    </section>
+  </main>
+  <footer class="wrap" id="support">
+    <span>Neon Race 2 <b>·</b> ZZ GameZ</span>
+    <nav aria-label="Player support"><a href="mailto:zzgamez@gmail.com">Contact support</a><a href="https://neon-race-privacy-zzgamez.slateplum8.chatgpt.site/en/">Privacy policy</a></nav>
+  </footer>
+  <dialog id="player" aria-label="Neon Race 2 gameplay">
+    <form method="dialog"><button autofocus aria-label="Close gameplay video">Close</button></form>
+    <video controls playsinline preload="none" poster="assets/gameplay-poster.webp" aria-label="Neon Race 2 gameplay with music and driving sounds">
+      <source src="assets/gameplay.mp4" type="video/mp4">
+      <a href="assets/gameplay.mp4">Open gameplay video</a>
+    </video>
+  </dialog>
+  <script>
+    const dialog = document.getElementById('player');
+    const video = dialog.querySelector('video');
+    document.getElementById('watch').addEventListener('click', event => {
+      if (typeof dialog.showModal !== 'function') return;
+      event.preventDefault();
+      dialog.showModal();
+      video.play().catch(() => {});
+    });
+    dialog.addEventListener('close', () => video.pause());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+  </script>
+</body>
+</html>
